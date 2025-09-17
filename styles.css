@@ -1,0 +1,154 @@
+:root {
+    --nav-width: 240px;
+    --nav-collapsed-width: 64px;
+    --nav-bg: #1a1a1a;
+    --nav-border: #333333;
+    --nav-color: #e0e0e0;
+    --nav-hover: #2d2d2d;
+    --nav-active: #0d6efd;
+    --main-bg: #121212;
+    --main-color: #e0e0e0;
+    --transition-speed: 0.3s;
+    --panel-bg: #202020;
+    --panel-border: #333333;
+    --panel-radius: 12px;
+    --panel-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    color: var(--main-color);
+    background: var(--main-bg);
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.side-nav {
+    width: var(--nav-width);
+    background: var(--nav-bg);
+    border-right: 1px solid var(--nav-border);
+    transition: width var(--transition-speed);
+    overflow: hidden;
+}
+
+.side-nav.collapsed {
+    width: var(--nav-collapsed-width);
+}
+
+.nav-header {
+    padding: 1rem;
+    border-bottom: 1px solid var(--nav-border);
+}
+
+.toggle-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    color: var(--nav-color);
+}
+
+.toggle-btn:hover {
+    background: var(--nav-hover);
+}
+
+.toggle-btn svg {
+    fill: currentColor;
+}
+
+.nav-items {
+    padding: 1rem 0;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: var(--nav-color);
+    transition: background var(--transition-speed);
+}
+
+.nav-item:hover {
+    background: var(--nav-hover);
+}
+
+.nav-item.active {
+    color: var(--nav-active);
+    background: var(--nav-hover);
+}
+
+.nav-icon {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+.nav-label {
+    margin-left: 1rem;
+    white-space: nowrap;
+}
+
+.collapsed .nav-label {
+    display: none;
+}
+
+.main-content {
+    flex: 1;
+    padding: 2rem;
+    background: var(--main-bg);
+    color: var(--main-color);
+}
+
+.panel {
+    display: none;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--panel-radius);
+    padding: 2rem;
+    box-shadow: var(--panel-shadow);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.panel h1 {
+    margin-bottom: 1.5rem;
+    font-size: 1.75rem;
+    color: var(--nav-color);
+}
+
+.panel p {
+    line-height: 1.6;
+    color: var(--main-color);
+    opacity: 0.9;
+}
+
+.panel.active {
+    display: block;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
